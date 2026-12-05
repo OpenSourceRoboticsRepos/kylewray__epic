@@ -1,0 +1,38 @@
+--- a/libepic/src/harmonic/harmonic_gpu.cu
++++ b/libepic/src/harmonic/harmonic_gpu.cu
+@@ -44,7 +44,7 @@
+         for (unsigned int x1 = 2 * threadIdx.x + offset; x1 < m[1]; x1 += 2 * blockDim.x) {
+             // If this is locked, then wait for the other threads to finish in the warp, then continue.
+             if (locked[x0 * m[1] + x1]) {
+-                __syncthreads();
++                // __syncthreads();  // removed: divergent barrier deadlocks on Volta+ (sm_70+)
+                 continue;
+             }
+ 
+@@ -60,7 +60,7 @@
+                                                 __expf(u[x0 * m[1] + (x1 + 1)] - maxVal)) -
+                                             1.38629436f; //This is equivalent to ln(2.0 * n) for n = 2.
+ 
+-            __syncthreads();
++            // __syncthreads();  // removed (see above)
+         }
+     }
+ }
+@@ -85,7 +85,7 @@
+         for (unsigned int x1 = 2 * threadIdx.x + offset; x1 < m[1]; x1 += 2 * blockDim.x) {
+             // If this is locked, then wait for the other threads to finish in the warp, then continue.
+             if (locked[x0 * m[1] + x1]) {
+-                __syncthreads();
++                // __syncthreads();  // removed (see above)
+                 continue;
+             }
+ 
+@@ -106,7 +106,7 @@
+             // Compute the updated delta.
+             deltaLocalMax[threadIdx.x] = fmaxf(deltaLocalMax[threadIdx.x], fabs(uPrevious - u[x0 * m[1] + x1]));
+ 
+-            __syncthreads();
++            // __syncthreads();  // removed (see above)
+         }
+     }
+ 
