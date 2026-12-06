@@ -20,7 +20,7 @@ fixes: GPU kernels deadlock on sm_86 (__syncthreads in divergent branches) -> pa
 image_size: 10 GB
 build_minutes: 6
 work_minutes: 55
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
