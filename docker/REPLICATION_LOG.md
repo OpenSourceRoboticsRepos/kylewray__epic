@@ -123,7 +123,8 @@ ROS demo:
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2016/repos/kylewray__epic
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/kylewray__epic.git
+cd kylewray__epic
 docker build --progress=plain -t osrr/kylewray__epic:demo .
 docker run --rm --gpus all --name osrr_epic osrr/kylewray__epic:demo                 # ~1.5 min
 docker run --rm --gpus all --name osrr_epic_ros osrr/kylewray__epic:demo /epic/docker/demo/run_ros_demo.bash
